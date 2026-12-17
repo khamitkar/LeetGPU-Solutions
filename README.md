@@ -9,6 +9,7 @@ High-performance CUDA solutions for [LeetGPU](https://leetgpu.com/) problems, op
 | 1 | Vector Addition | [`1 Vector Addition.cu`](./1%20Vector%20Addition.cu) | `0.0492 ms` | ~6,100 GB/s (~76% peak) · `float4` I/O, grid-stride loop (`148×22` blocks), split tail |
 | 2 | ReLU | [`2 ReLU.cu`](./2%20ReLU.cu) | `0.0416 ms` | ~4,808 GB/s (~60% peak) · `float4` I/O, 1D launch, split tail |
 | 3 | Matrix Transpose | [`3 Matrix Transpose.cu`](./3%20Matrix%20Transpose.cu) | `0.0646 ms` | Near HBM3e ceiling · `32×32` padded SMEM (`[32][33]`), `32×2` blocks (high ILP) |
+| 4 | Reduction | [`4 Reduction.cu`](./4%20Reduction.cu) | `0.0127 ms` | Launch-bound (~80% fixed overhead) · `STRIDE=32`, warp shuffles (`__shfl_xor_sync`), single-pass `atomicAdd` |
 
 ## Hardware & Benchmarking Context
 
